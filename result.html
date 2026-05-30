@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sabotage Chef - Voting</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#121212] text-white min-h-screen p-6 flex flex-col items-center">
+
+    <h1 class="text-3xl font-black text-[#FF4757] mb-8 uppercase tracking-widest">Emergency Meeting!</h1>
+    <p class="text-gray-400 mb-8 text-center">Vote for the player who sabotaged the kitchen:</p>
+
+    <div id="votingList" class="w-full max-w-sm space-y-4">
+        <button class="w-full p-4 bg-[#1e1e1e] rounded-xl border border-[#333] hover:border-[#FF4757] transition-all">Player 1</button>
+        <button class="w-full p-4 bg-[#1e1e1e] rounded-xl border border-[#333] hover:border-[#FF4757] transition-all">Player 2</button>
+        <button class="w-full p-4 bg-[#1e1e1e] rounded-xl border border-[#333] hover:border-[#FF4757] transition-all">Player 3</button>
+        <button class="w-full p-4 bg-[#1e1e1e] rounded-xl border border-[#333] hover:border-[#FF4757] transition-all">Player 4</button>
+    </div>
+
+    <div id="resultArea" class="hidden mt-10 text-center">
+        <h2 class="text-4xl font-black text-[#FF4757]">IMPOSTER CAUGHT!</h2>
+        <button onclick="window.location.reload()" class="mt-6 px-8 py-3 bg-white text-black font-bold rounded-full">PLAY AGAIN</button>
+    </div>
+
+    <script>
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.getElementById('votingList').classList.add('hidden');
+                document.getElementById('resultArea').classList.remove('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
